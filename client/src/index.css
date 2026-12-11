@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #f2f3f7;
+  --color-surface: #0d0e13;
+  --color-paper: #050507;
+  --color-line: #22242e;
+  --color-muted: #8e91a0;
+  --color-brand: #5470ff;
+  --color-deep: #3d55e0; /* blue that white text stays readable on */
+  --color-signal: #f5b942;
+  --color-ok: #3fcf8e;
+  --color-bad: #ff7d6e;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: "Gabarito Variable", system-ui, sans-serif;
+  --shadow-soft: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-semibold; }
+  h1 { @apply text-3xl tracking-tight sm:text-4xl; }
+  h2 { @apply text-xl; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  input[type="checkbox"] { accent-color: var(--color-brand); width: 1rem; height: 1rem; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 font-medium text-paper transition-colors hover:bg-white; }
+  .btn-plain, .btn-bad { @apply border border-line bg-[#16171e] text-ink hover:bg-[#20222b]; }
+  .btn-bad { @apply text-bad; }
+  .field { @apply mt-1 block h-11 w-full min-w-0 rounded-xl border border-line bg-surface px-3 text-base font-normal sm:text-sm text-ink transition-colors hover:border-ink/25; }
+  textarea.field { @apply h-auto py-2; }
+  .label { @apply block text-sm font-medium text-muted; }
+  .panel { @apply rounded-2xl border border-line bg-surface p-5 shadow-soft transition-colors duration-200 hover:border-[#3a3f5c] sm:p-6; }
+  .lift { @apply transition-[transform,border-color] hover:-translate-y-0.5; }
+  .hero {
+    background:
+      radial-gradient(90% 120% at 50% 130%, rgb(64 92 255), rgb(36 52 200 / 0.55) 40%, transparent 72%),
+      var(--color-surface);
+  }
+}
+
+@media (max-width: 639px) {
+  .stack, .stack tbody, .stack tr, .stack td { display: block; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack tr { padding-block: 0.5rem; }
+  .stack td { padding-block: 0.375rem !important; overflow-wrap: anywhere; white-space: normal; }
+  .stack td::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--color-muted); }
+}
+
+/* The house on the home page: each room is lit from its floor */
+.room .glow { opacity: 0.45; transition: opacity 200ms ease-out; }
+.room:hover .glow, .room:focus-visible .glow { opacity: 1; }
+.room .tag rect, .room .tag text { transition: fill 160ms ease-out; }
+.room:hover .tag rect, .room:focus-visible .tag rect { fill: var(--color-ink); }
+.room:hover .tag text, .room:focus-visible .tag text { fill: var(--color-paper); }
+.room:focus-visible { outline: none; }
+.room:focus-visible > rect:first-of-type { stroke: #8ea2ff; stroke-width: 5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .room .glow { animation: lights-on 700ms ease-out backwards; }
+  @keyframes lights-on { from { opacity: 0; } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grow-x { animation: grow-x 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: left; }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+}

@@ -1,0 +1,17 @@
+# Render blueprint: one web service serves the API and the website
+services:
+  - type: web
+    name: fixmate
+    runtime: node
+    plan: free
+    buildCommand: npm run setup && npm run build && npm run seed
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: TZ
+        value: Asia/Kolkata
+      - key: MONGO_URI
+        sync: false # paste your MongoDB Atlas connection string in Render
+      - key: JWT_SECRET
+        generateValue: true
